@@ -20,7 +20,7 @@ export interface StoredFile {
 }
 
 /**
- * Section 11. Swapping Cloudinary for S3 means adding one class that implements this.
+ * Storage driver interface. Swapping Cloudinary for S3 means adding one class that implements this.
  * The server chooses `key`, so a signed upload can only land in the job's own folder.
  */
 export interface FileStorage {

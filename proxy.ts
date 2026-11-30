@@ -3,7 +3,7 @@ import { SESSION_COOKIE } from "@/lib/auth/constants";
 import { verifyToken } from "@/lib/auth/jwt";
 import { decideAccess } from "@/lib/auth/route-access";
 
-// The spec says middleware.ts; Next 16 renamed that convention to proxy.ts.
+// Next 16 renamed the middleware.ts convention to proxy.ts.
 // This is a fast first gate only. It checks the signature, not the database:
 // requireRole() and requirePageRole() make the authoritative decision.
 export async function proxy(request: NextRequest) {

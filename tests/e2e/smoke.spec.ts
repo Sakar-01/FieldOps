@@ -6,7 +6,7 @@ const PNG = Buffer.from(
   "base64",
 );
 
-/** Section 12: demo owner creates and assigns a job; demo technician starts and completes it. */
+/** Demo owner creates and assigns a job; demo technician starts and completes it. */
 test("demo owner books a job and the demo technician completes it", async ({ browser }) => {
   const title = `Smoke test ${Date.now()}`;
 

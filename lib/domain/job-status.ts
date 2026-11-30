@@ -1,6 +1,6 @@
 import type { Role } from "@/lib/db/types";
 
-/** Section 6 of the spec. Pure, so every rule is unit tested without a database. */
+/** The job state machine. Pure, so every rule is unit tested without a database. */
 export const JOB_STATUSES = [
   "unassigned",
   "scheduled",
@@ -109,7 +109,7 @@ export function statusForAssignment(current: JobStatus, hasTechnician: boolean):
   return current;
 }
 
-/** "Overdue" is computed, never stored (section 6). */
+/** "Overdue" is computed, never stored. */
 export const isOverdue = (
   job: { status: JobStatus; scheduledEnd: Date | string },
   now = new Date(),

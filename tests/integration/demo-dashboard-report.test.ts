@@ -50,7 +50,7 @@ describe("demo data (FR-DEMO-01, FR-AUTH-06)", () => {
     await resetDemo();
   });
 
-  it("seeds the business described in the spec", async () => {
+  it("seeds the demo business", async () => {
     const owner = await demo("owner");
     const team = await (await teamRoute(request("/api/team", { cookie: owner }), undefined)).json();
     const roles = team.items.map((u: { role: string }) => u.role).sort();

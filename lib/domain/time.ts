@@ -3,7 +3,7 @@ import { addDays, format, startOfDay } from "date-fns";
 import type { TimeWindow } from "./overlap";
 
 /**
- * Times are stored in UTC and shown in the business timezone (section 6). These helpers work
+ * Times are stored in UTC and shown in the business timezone. These helpers work
  * the same on the server and in the browser, so a page never depends on the viewer's own zone.
  */
 

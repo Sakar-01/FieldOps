@@ -26,7 +26,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      # Smoke test against the built app, on main only (section 12).
+      # Smoke test against the built app, on main only.
       - name: Install Playwright's Chromium
         if: github.ref == 'refs/heads/main'
         run: npx playwright install --with-deps chromium

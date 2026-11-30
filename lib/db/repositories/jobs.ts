@@ -32,7 +32,7 @@ export const jobsRepo = {
   },
 
   /**
-   * The overlap rule from section 7: same technician, an active status, and windows that
+   * The overlap rule: same technician, an active status, and windows that
    * intersect. Touching windows don't match because both comparisons are strict.
    */
   async findOverlap(

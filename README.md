@@ -3,12 +3,10 @@
 Multi-tenant work orders for small field-service businesses (AC repair, plumbing, electrical).
 An owner or dispatcher books a job and assigns a technician; the technician runs it from a phone
 with photos and the customer's signature; the business downloads a PDF as proof of work; the
-owner watches a dashboard. Built with Next.js 16, TypeScript, shadcn/ui and MongoDB. The
-requirements are in `FieldOps.pdf`.
+owner watches a dashboard. Built with Next.js 16, React 19, TypeScript, shadcn/ui and MongoDB.
 
-**Try it:** open the app and click **Try as Owner** or **Try as Technician** on the login page.
-Both use a seeded demo business that resets every night.
-
+**Live demo:** https://field-ops-alpha.vercel.app (click **Try as Owner** or **Try as
+Technician**). Both use a seeded demo business that resets every night.
 
 | Dashboard                                    | Technician (phone)                               |
 | -------------------------------------------- | ------------------------------------------------ |
@@ -18,65 +16,52 @@ More: [jobs list](docs/screenshots/jobs.png), [job detail](docs/screenshots/job-
 [technician's day](docs/screenshots/tech-today.png),
 [dark mode](docs/screenshots/dashboard-dark.png), [API docs](docs/screenshots/api-docs.png).
 
-## Run it locally
+## Features
 
-You need Node 22+ and MongoDB installed locally (on Windows, the MongoDB service). Transactions
-need a replica set, so run the one-time setup script from an **elevated** PowerShell first:
+- **Jobs:** create, assign, reschedule and cancel, with a status lifecycle
+  (unassigned → scheduled → in progress → completed, or cancelled) and a full status history.
+- **No double-booking:** a technician can't hold two overlapping jobs, even when two dispatchers
+  book at the same moment.
+- **Technician view:** a phone-first list of today's jobs; start a job, add photos and notes,
+  capture the customer's signature, complete it.
+- **Proof of work:** a PDF report per job with photos and the signature.
+- **Dashboard:** job counts, overdue work, per-technician load and average completion time.
+- **Customers:** several service addresses each and their job history, searchable by name or phone.
+- **Roles:** owners manage the team, dispatchers plan the work, technicians do it. Deactivation
+  takes effect immediately.
+- **Multi-tenant:** every business sees only its own data.
+- **API:** every endpoint documented with OpenAPI at `/api-docs`.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup-local-mongo.ps1
-```
+## Running locally
+
+Needs Node 22+ and MongoDB running as a replica set (booking uses transactions).
+`scripts/setup-local-mongo.ps1` configures the Windows MongoDB service that way.
 
 ```bash
 cp .env.example .env   # then set JWT_SECRET
 npm install
 npm run indexes
-npm run seed           # optional: the demo business behind the "Try as" buttons
+npm run seed           # the demo business behind the "Try as" buttons
 npm run dev
 ```
 
-Open http://localhost:3000 and create a business, or use the demo buttons.
+## Deployment
 
-On Windows, run the tests from a terminal whose path starts with an uppercase `C:\`. If the
-folder was opened as `c:\...`, Vitest loads itself twice and every suite fails with "Vitest failed
-to find the current suite".
+The app runs on **Vercel** with three managed services:
 
-## Deploy
+| Service       | Role                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------- |
+| MongoDB Atlas | The database (a replica set, so transactions work).                                    |
+| Cloudinary    | Photos and signatures. Browsers upload straight to it; Vercel has no lasting disk.     |
+| Upstash Redis | Shared rate limits (optional: without it each server instance keeps its own counters). |
 
-FieldOps deploys to **Vercel**, with three free services alongside it:
-
-| Service                                        | Needed?                    | Why                                                                                 |
-| ---------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------- |
-| [MongoDB Atlas](https://www.mongodb.com/atlas) | Yes                        | The database. Atlas clusters are replica sets, which booking transactions need.     |
-| [Cloudinary](https://cloudinary.com)           | Yes, for photos/signatures | Vercel has no lasting disk, so uploads can't be kept on the server.                 |
-| [Upstash Redis](https://upstash.com)           | Recommended                | Shared rate limits. Without it the app falls back to per-instance in-memory limits. |
-
-### 1. Database (once)
-
-1. Create an Atlas free cluster, a database user, and under **Network Access** allow
-   `0.0.0.0/0` (Vercel has no fixed outbound IPs).
-2. Copy the SRV URL with a database name, e.g.
-   `mongodb+srv://USER:PASS@cluster0.xxxxx.mongodb.net/fieldops`.
-3. Put it in a local `.env.production.local` as `MONGODB_URI=...` (ignored by git), then run
-   `npm run setup:prod`. That creates the indexes and the demo business.
-
-### 2. Vercel
-
-1. Import the repository in Vercel. The framework is detected; `vercel.json` sets the install
-   command and the daily cron.
-2. Add the environment variables from `.env.example`: `MONGODB_URI`, a random `JWT_SECRET`
-   (`openssl rand -base64 32`), `STORAGE_DRIVER=cloudinary` and the three `CLOUDINARY_*` values,
-   the two `UPSTASH_*` values, a random `CRON_SECRET`, and `APP_URL` (the production URL).
-3. Deploy. Vercel calls `/api/cron/daily` at 20:30 UTC (02:00 in India) with the `CRON_SECRET`
-   as a bearer token; it resets the demo and deletes orphan uploads.
-
-### Checks on start-up
-
-In production the server checks its configuration when it starts (`instrumentation.ts`). A
-missing `MONGODB_URI`, a short `JWT_SECRET` or incomplete Cloudinary keys stop it with a clear
-message in the logs; missing Upstash, `CRON_SECRET` or `APP_URL` are logged as warnings.
-
-Finally, protect `main` on GitHub so the CI workflow must pass before merging.
+`vercel.json` schedules `/api/cron/daily` at 20:30 UTC (02:00 in India). Authenticated with a
+`CRON_SECRET` bearer token, it resets the demo business and deletes orphaned uploads. All
+environment variables are listed in `.env.example`. At start-up, `instrumentation.ts` checks the
+production configuration: a missing database URL, a short `JWT_SECRET` or incomplete Cloudinary
+keys stop the server with a clear log line, and optional settings that are missing are logged as
+warnings. `npm run setup:prod` creates the indexes and the demo data on the production database
+from a local `.env.production.local`.
 
 ## Scripts
 
@@ -185,6 +170,8 @@ rules, and the repository queries MongoDB with the `businessId` from the session
   token signature; handlers and pages make the authoritative decision.
 - **Cache Components is off.** Every screen is per-user and tenant-scoped, so a shared cache brings
   little benefit and adds a risk of showing one business's data to another.
+- **Requirement IDs** such as `FR-JOB-05` in code comments and test names trace each rule back
+  to the product requirements document written before the build.
 - **Customer name search matches whole words**, because it uses a MongoDB text index: "Anita" finds
   "Anita Sharma", but "Ani" doesn't. Phone search matches by prefix. Job search by customer name
   matches any part of the name, within the business's jobs.
@@ -226,9 +213,9 @@ The phone row examines all 40 customers because every demo number shares the sea
   technician starts it on a 360 px phone, adds a photo and signature and completes it; the owner
   downloads the PDF.
 
-## Next steps
+## Future work
 
-Out of the MVP's scope:
+Outside the MVP's scope:
 
 - Invoices with a parts and services catalog, prices copied onto the job
 - Email or WhatsApp reminders to customers the day before

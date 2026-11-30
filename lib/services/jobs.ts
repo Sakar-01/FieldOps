@@ -362,7 +362,7 @@ export async function updateJob(
   if (status !== job.status)
     update.$push = { statusHistory: historyEntry(ctx, job.status, status) };
 
-  // Rescheduling or reassigning re-runs the overlap check (section 6).
+  // Rescheduling or reassigning re-runs the overlap check.
   const needsCheck = technicianId !== null && (technicianChanged || windowChanged);
   const timezone = needsCheck ? await timezoneOf(ctx) : "";
 

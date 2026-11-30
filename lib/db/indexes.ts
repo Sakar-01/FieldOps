@@ -4,7 +4,7 @@ import type { Db, IndexDescription } from "mongodb";
 export const INDEXES: Record<string, IndexDescription[]> = {
   users: [
     { key: { businessId: 1, email: 1 }, unique: true },
-    // Deviation from the spec: login is by email alone, with no business picker,
+    // Login is by email alone, with no business picker,
     // so an email has to identify exactly one user across all businesses.
     { key: { email: 1 }, unique: true },
     { key: { businessId: 1, role: 1, active: 1 } },

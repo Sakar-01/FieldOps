@@ -40,7 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# keep the template, which lists every variable (NFR-SEC-06)
+# keep the template, which lists every variable
 !.env.example
 
 # local upload driver
@@ -49,3 +49,9 @@ next-env.d.ts
 # Playwright
 /playwright-report
 /test-results
+
+# local notes, kept out of the repository
+CLAUDE.md
+AGENTS.md
+.claude/
+FieldOps.pdf
