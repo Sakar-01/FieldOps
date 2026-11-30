@@ -12,7 +12,7 @@ const LIMITS = {
 
 const WINDOW_MS = 60_000; // every limit above is per minute
 
-export type RateLimitKind = keyof typeof LIMITS;
+type RateLimitKind = keyof typeof LIMITS;
 
 const limiters = new Map<RateLimitKind, Ratelimit>();
 

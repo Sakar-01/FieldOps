@@ -9,7 +9,7 @@ export interface ReportImage {
   label: string;
 }
 
-export interface JobReportProps {
+interface JobReportProps {
   businessName: string;
   job: JobDetailDto;
   photos: ReportImage[];

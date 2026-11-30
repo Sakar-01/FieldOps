@@ -3,7 +3,7 @@ import { ROLES, type Role } from "@/lib/db/types";
 import { getJwtSecret } from "@/lib/env";
 import { SESSION_MAX_AGE_SECONDS } from "./constants";
 
-export interface TokenClaims {
+interface TokenClaims {
   userId: string;
   businessId: string;
   role: Role;

@@ -17,7 +17,7 @@ export function getJwtSecret(): Uint8Array {
 
 export const isProduction = () => process.env.NODE_ENV === "production";
 
-export type ConfigReport = { errors: string[]; warnings: string[] };
+type ConfigReport = { errors: string[]; warnings: string[] };
 
 /**
  * What a production deployment is missing. Errors stop the server from starting; warnings are

@@ -2,16 +2,12 @@ import {
   BookOpenIcon,
   Building2Icon,
   CalendarClockIcon,
-  CameraIcon,
   ClockIcon,
   ClipboardListIcon,
   FileTextIcon,
   GaugeIcon,
   HistoryIcon,
-  MapPinIcon,
-  PenLineIcon,
   ShieldCheckIcon,
-  SmartphoneIcon,
   UsersIcon,
   WrenchIcon,
   type LucideIcon,
@@ -62,29 +58,6 @@ const OFFICE_FEATURES: Feature[] = [
     icon: HistoryIcon,
     title: "Full status history",
     body: "Every change records who made it and when, and edits made at the same time are caught instead of overwritten.",
-  },
-];
-
-const FIELD_FEATURES: Feature[] = [
-  {
-    icon: SmartphoneIcon,
-    title: "Today on one screen",
-    body: "Technicians open the app and see their jobs for the day in order, built for phones with large touch targets.",
-  },
-  {
-    icon: MapPinIcon,
-    title: "One-tap directions",
-    body: "Open the job address straight in the phone's maps app, and call the customer from the job card.",
-  },
-  {
-    icon: CameraIcon,
-    title: "Before and after photos",
-    body: "Photos are compressed on the phone before upload, so they go through even on a weak mobile connection.",
-  },
-  {
-    icon: PenLineIcon,
-    title: "Customer signature",
-    body: "The customer signs on screen to confirm the work. A job can't be completed without proof.",
   },
 ];
 
@@ -233,15 +206,6 @@ export default function Home() {
             intro="Everything needed to take a call, book the job and know it got done."
           >
             <FeatureGrid features={OFFICE_FEATURES} />
-          </Section>
-
-          <Section
-            id="field"
-            eyebrow="For technicians"
-            title="A phone app for the job site"
-            intro="Technicians get only what they need on site: where to go, what to do, and how to prove it's done."
-          >
-            <FeatureGrid features={FIELD_FEATURES} />
           </Section>
 
           <Section

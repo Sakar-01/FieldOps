@@ -2,7 +2,7 @@ import { z } from "zod";
 import { emailSchema, passwordSchema, phoneSchema } from "./common";
 
 // "owner" is deliberately absent: a business has one owner, created at signup.
-export const assignableRoleSchema = z.enum(["dispatcher", "technician"]);
+const assignableRoleSchema = z.enum(["dispatcher", "technician"]);
 
 export const addMemberSchema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),

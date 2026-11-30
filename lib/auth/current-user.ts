@@ -7,7 +7,7 @@ import { homeFor } from "./route-access";
 import { resolveSession } from "./session";
 
 /** For Server Components. Cached per request, so layout and page share one lookup. */
-export const getCurrentSession = cache(async () => {
+const getCurrentSession = cache(async () => {
   const store = await cookies();
   return resolveSession(store.get(SESSION_COOKIE)?.value);
 });

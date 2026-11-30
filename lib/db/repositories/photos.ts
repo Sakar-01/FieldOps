@@ -4,7 +4,7 @@ import type { PhotoDoc, PhotoKind } from "@/lib/db/types";
 
 const collection = async () => (await getDb()).collection<PhotoDoc>("photos");
 
-export type NewPhoto = Omit<PhotoDoc, "_id" | "createdAt">;
+type NewPhoto = Omit<PhotoDoc, "_id" | "createdAt">;
 
 export const photosRepo = {
   async insert(input: NewPhoto): Promise<PhotoDoc> {

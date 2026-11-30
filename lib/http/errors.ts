@@ -1,4 +1,4 @@
-export type ErrorCode =
+type ErrorCode =
   | "VALIDATION_ERROR"
   | "UNAUTHENTICATED"
   | "INVALID_CREDENTIALS"

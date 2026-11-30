@@ -1,7 +1,7 @@
 import type { Db, IndexDescription } from "mongodb";
 
 /** Every tenant index starts with businessId, so scoped queries stay fast. */
-export const INDEXES: Record<string, IndexDescription[]> = {
+const INDEXES: Record<string, IndexDescription[]> = {
   users: [
     { key: { businessId: 1, email: 1 }, unique: true },
     // Login is by email alone, with no business picker,

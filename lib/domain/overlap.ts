@@ -1,5 +1,5 @@
-export const MIN_JOB_MINUTES = 15;
-export const MAX_JOB_HOURS = 12;
+const MIN_JOB_MINUTES = 15;
+const MAX_JOB_HOURS = 12;
 
 export interface TimeWindow {
   start: Date;
@@ -14,9 +14,3 @@ export function validateWindow({ start, end }: TimeWindow): string | null {
   if (minutes > MAX_JOB_HOURS * 60) return `A job can last at most ${MAX_JOB_HOURS} hours`;
   return null;
 }
-
-/**
- * Half-open intervals: a job ending at 11:00 and one starting at 11:00 don't overlap.
- * The repository query uses the same comparison: scheduledStart < end && scheduledEnd > start.
- */
-export const windowsOverlap = (a: TimeWindow, b: TimeWindow) => a.start < b.end && a.end > b.start;

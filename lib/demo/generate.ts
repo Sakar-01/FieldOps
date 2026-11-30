@@ -19,7 +19,7 @@ export const DEMO_EMAILS = {
   technician: "ravi@demo.example.com",
 } as const;
 
-export const DEMO_TIMEZONE = "Asia/Kolkata";
+const DEMO_TIMEZONE = "Asia/Kolkata";
 
 const TECHNICIANS = [
   { name: "Ravi Kumar", email: DEMO_EMAILS.technician, phone: "9826011001" },

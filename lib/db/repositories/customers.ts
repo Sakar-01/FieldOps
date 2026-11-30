@@ -4,10 +4,10 @@ import type { CustomerDoc } from "@/lib/db/types";
 
 const collection = async () => (await getDb()).collection<CustomerDoc>("customers");
 
-export type NewCustomer = Omit<CustomerDoc, "_id" | "businessId" | "createdAt" | "updatedAt">;
+type NewCustomer = Omit<CustomerDoc, "_id" | "businessId" | "createdAt" | "updatedAt">;
 export type CustomerPatch = Partial<NewCustomer>;
 
-export interface CustomerSearch {
+interface CustomerSearch {
   q?: string;
   cursor?: ObjectId;
   limit: number;

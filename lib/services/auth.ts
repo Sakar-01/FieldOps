@@ -40,7 +40,7 @@ export function toUserDto(user: UserDoc): UserDto {
   };
 }
 
-export interface BusinessDto {
+interface BusinessDto {
   id: string;
   name: string;
   timezone: string;

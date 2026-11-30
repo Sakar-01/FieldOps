@@ -202,7 +202,7 @@ The phone row examines all 40 customers because every demo number shares the sea
 
 ## Testing
 
-- **Unit:** every pair of statuses in the state machine (25 cases), overlap and window rules,
+- **Unit:** every pair of statuses in the state machine (25 cases), job length rules,
   timezone helpers, Zod schemas, route access, JWT, and the login rate limit (429 on the sixth
   attempt in a minute, against a stand-in for Upstash).
 - **Integration** (real Route Handlers, in-memory replica set): auth, tenant isolation, overlap

@@ -24,7 +24,7 @@ const PAGE_ROLES: { prefix: string; roles: readonly Role[] }[] = [
 const matches = (pathname: string, prefix: string) =>
   pathname === prefix || pathname.startsWith(`${prefix}/`);
 
-export type AccessDecision =
+type AccessDecision =
   { type: "allow" } | { type: "redirect"; to: string } | { type: "unauthorized" };
 
 /** Pure so it can be unit tested without a request. Used by proxy.ts (FR-AUTH-04). */

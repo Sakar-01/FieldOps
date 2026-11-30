@@ -12,7 +12,7 @@ export type JobStatus = (typeof JOB_STATUSES)[number];
 
 /** Statuses that occupy a technician's time, so they take part in the overlap check. */
 export const ACTIVE_STATUSES = ["scheduled", "in_progress"] as const satisfies JobStatus[];
-export const FINAL_STATUSES = ["completed", "cancelled"] as const satisfies JobStatus[];
+const FINAL_STATUSES = ["completed", "cancelled"] as const satisfies JobStatus[];
 
 export const isFinal = (status: JobStatus) =>
   (FINAL_STATUSES as readonly JobStatus[]).includes(status);

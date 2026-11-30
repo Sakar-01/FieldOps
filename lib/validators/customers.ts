@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { emailSchema, objectIdSchema, paginationSchema, phoneSchema } from "./common";
 
-export const addressSchema = z.object({
+const addressSchema = z.object({
   // Present when editing an existing address, so its ID stays stable.
   id: objectIdSchema.optional(),
   label: z.string().trim().min(1, "Add a label, such as Home").max(50),

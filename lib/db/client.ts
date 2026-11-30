@@ -4,7 +4,7 @@ import { getMongoUri } from "@/lib/env";
 // NFR-PERF-01: one client per serverless instance, kept across hot reloads too.
 const cache = globalThis as typeof globalThis & { __fieldopsMongo?: Promise<MongoClient> };
 
-export function getClient(): Promise<MongoClient> {
+function getClient(): Promise<MongoClient> {
   if (!cache.__fieldopsMongo) {
     // A small pool: Atlas free allows few connections and each Vercel instance has its own.
     const client = new MongoClient(getMongoUri(), { maxPoolSize: 10 });

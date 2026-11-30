@@ -10,12 +10,12 @@ const ROOT = path.join(process.cwd(), "uploads");
 const sign = (key: string, expires: string, maxBytes: string) =>
   createHmac("sha256", getJwtSecret()).update(`${key}|${expires}|${maxBytes}`).digest("hex");
 
-export function filePath(key: string): string {
+function filePath(key: string): string {
   if (!KEY_PATTERN.test(key)) throw new Error("Invalid storage key");
   return path.join(ROOT, ...key.split("/"));
 }
 
-export type ImageFormat = "jpeg" | "png" | "webp";
+type ImageFormat = "jpeg" | "png" | "webp";
 
 /** Reads the file's magic bytes, so a renamed file can't pass as an image. */
 export function sniffImage(bytes: Uint8Array): ImageFormat | null {

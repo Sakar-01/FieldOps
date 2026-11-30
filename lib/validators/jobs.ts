@@ -50,7 +50,7 @@ export const updateJobSchema = z
 export type UpdateJobInput = z.output<typeof updateJobSchema>;
 
 /** Assignment moves between unassigned and scheduled through PATCH technicianId instead. */
-export const STATUS_ENDPOINT_TARGETS = ["in_progress", "completed", "cancelled"] as const;
+const STATUS_ENDPOINT_TARGETS = ["in_progress", "completed", "cancelled"] as const;
 
 export const changeStatusSchema = z.object({
   to: z.enum(STATUS_ENDPOINT_TARGETS),
@@ -82,11 +82,10 @@ export const listJobsQuerySchema = paginationSchema.extend({
 export type ListJobsQuery = z.output<typeof listJobsQuerySchema>;
 
 /** FR-FILE-01 */
-export const UPLOAD_KINDS = [...PHOTO_KINDS, "signature"] as const;
+const UPLOAD_KINDS = [...PHOTO_KINDS, "signature"] as const;
 export type UploadKind = (typeof UPLOAD_KINDS)[number];
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 export const MAX_PHOTOS_PER_JOB = 10;
-export const IMAGE_FORMATS = ["jpg", "jpeg", "png", "webp"] as const;
 
 export const signUploadSchema = z.object({
   jobId: objectIdSchema,

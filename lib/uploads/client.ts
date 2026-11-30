@@ -5,7 +5,7 @@ import { api, ApiError } from "@/lib/http/client";
 import type { UploadParams } from "@/lib/storage/storage";
 import { MAX_UPLOAD_BYTES, type UploadKind } from "@/lib/validators/jobs";
 
-export interface UploadedImage {
+interface UploadedImage {
   key: string;
   width: number;
   height: number;

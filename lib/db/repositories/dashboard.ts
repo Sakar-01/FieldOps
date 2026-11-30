@@ -3,7 +3,7 @@ import { getDb } from "@/lib/db/client";
 import type { JobDoc } from "@/lib/db/types";
 import type { TimeWindow } from "@/lib/domain/overlap";
 
-export interface DashboardFacets {
+interface DashboardFacets {
   today: { count: number }[];
   inProgress: { count: number }[];
   completedThisWeek: { count: number }[];
@@ -16,7 +16,7 @@ export interface DashboardFacets {
   avgCompletion: { minutes: number; jobs: number }[];
 }
 
-export interface DashboardWindows {
+interface DashboardWindows {
   now: Date;
   today: TimeWindow;
   weekStart: Date;

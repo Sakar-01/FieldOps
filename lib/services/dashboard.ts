@@ -6,7 +6,7 @@ import { todayWindow } from "@/lib/domain/time";
 import { forbidden } from "@/lib/http/errors";
 import { businessTimezone } from "./jobs";
 
-export interface DashboardDto {
+interface DashboardDto {
   timezone: string;
   cards: { today: number; inProgress: number; completedThisWeek: number; overdue: number };
   completedPerTechnician: { technicianId: string; name: string; completed: number }[];

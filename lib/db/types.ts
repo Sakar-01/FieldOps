@@ -59,7 +59,7 @@ export interface StatusChange {
   reason?: string;
 }
 
-export interface SignatureDoc {
+interface SignatureDoc {
   key: string;
   url: string;
   signedAt: Date;

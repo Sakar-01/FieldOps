@@ -16,7 +16,7 @@ export const loginSchema = z.object({
 export type LoginInput = z.output<typeof loginSchema>;
 
 /** FR-AUTH-06 */
-export const DEMO_ROLES = ["owner", "technician"] as const;
+const DEMO_ROLES = ["owner", "technician"] as const;
 export const demoLoginSchema = z.object({ role: z.enum(DEMO_ROLES) });
 
 export const changePasswordSchema = z

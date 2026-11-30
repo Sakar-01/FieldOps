@@ -4,8 +4,8 @@ import type { Role, UserDoc } from "@/lib/db/types";
 
 const collection = async () => (await getDb()).collection<UserDoc>("users");
 
-export type NewUser = Omit<UserDoc, "_id" | "createdAt" | "lastLoginAt" | "active">;
-export type UserPatch = Partial<Pick<UserDoc, "name" | "phone" | "role" | "active">>;
+type NewUser = Omit<UserDoc, "_id" | "createdAt" | "lastLoginAt" | "active">;
+type UserPatch = Partial<Pick<UserDoc, "name" | "phone" | "role" | "active">>;
 
 export const usersRepo = {
   async insert(input: NewUser): Promise<UserDoc> {
