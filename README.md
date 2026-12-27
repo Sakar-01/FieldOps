@@ -47,13 +47,12 @@ npm run dev
 
 ## Deployment
 
-The app runs on **Vercel** with three managed services:
+The app runs on **Vercel** with two managed services:
 
-| Service       | Role                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------- |
-| MongoDB Atlas | The database (a replica set, so transactions work).                                    |
-| Cloudinary    | Photos and signatures. Browsers upload straight to it; Vercel has no lasting disk.     |
-| Upstash Redis | Shared rate limits (optional: without it each server instance keeps its own counters). |
+| Service       | Role                                                                               |
+| ------------- | ---------------------------------------------------------------------------------- |
+| MongoDB Atlas | The database (a replica set, so transactions work).                                |
+| Cloudinary    | Photos and signatures. Browsers upload straight to it; Vercel has no lasting disk. |
 
 `vercel.json` schedules `/api/cron/daily` at 20:30 UTC (02:00 in India). Authenticated with a
 `CRON_SECRET` bearer token, it resets the demo business and deletes orphaned uploads. All
@@ -98,7 +97,6 @@ flowchart LR
     S --> D
   end
   B -- HTTPS --> P
-  A -- rate limits --> U[("Upstash Redis")]
   D --> M[("MongoDB Atlas")]
   B -- "direct upload,<br/>signed params" --> C[("Cloudinary<br/>photos, signatures")]
 ```
@@ -156,11 +154,10 @@ rules, and the repository queries MongoDB with the `businessId` from the session
   password, they can't change it, and the seeded accounts can't be deactivated or given another
   role, so one visitor can't break the demo for the next. Seeded completed jobs have no photo or
   signature files; their completion is history, not something a visitor repeats.
-- **Rate limiting fails open.** Without Upstash variables it is off in development and tests (no
-  cloud account needed). In production without Upstash it falls back to an in-memory limiter per
-  server instance. On Vercel each instance counts separately, so this is weaker than Upstash, but
-  never nothing. If Redis is configured but unreachable, the request is
-  allowed and the outage logged, rather than locking everyone out.
+- **Rate limits live in memory.** In production each server instance counts requests in fixed
+  one-minute windows, so there is no extra service to run. The trade-off: counts reset on restart,
+  and on Vercel each instance counts separately, so the real limit can be higher than the
+  configured one. A shared store would fix that if it mattered. Off in development and tests.
 - **The server refuses to start with a broken production config.** `instrumentation.ts` checks
   the environment once at start-up, so a missing database URL or Cloudinary key shows up as one
   clear log line on deploy instead of as failing requests later.
@@ -204,7 +201,7 @@ The phone row examines all 40 customers because every demo number shares the sea
 
 - **Unit:** every pair of statuses in the state machine (25 cases), job length rules,
   timezone helpers, Zod schemas, route access, JWT, and the login rate limit (429 on the sixth
-  attempt in a minute, against a stand-in for Upstash).
+  attempt in a minute).
 - **Integration** (real Route Handlers, in-memory replica set): auth, tenant isolation, overlap
   and stale-version 409s, concurrent bookings, technician access (403 for another technician's
   job), the full technician flow with real uploads, dashboard numbers, the PDF, demo seed and

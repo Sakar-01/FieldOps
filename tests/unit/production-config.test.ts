@@ -10,8 +10,6 @@ const complete = {
   CLOUDINARY_CLOUD_NAME: "demo",
   CLOUDINARY_API_KEY: "key",
   CLOUDINARY_API_SECRET: "secret",
-  UPSTASH_REDIS_REST_URL: "https://example.upstash.io",
-  UPSTASH_REDIS_REST_TOKEN: "token",
   CRON_SECRET: "cron",
   APP_URL: "https://fieldops.example.com",
 } as const;
@@ -31,14 +29,10 @@ describe("checkProductionConfig", () => {
     expect(errors).toHaveLength(3);
   });
 
-  it("only warns about optional services such as Upstash", () => {
-    const { errors, warnings } = checkProductionConfig({
-      ...complete,
-      UPSTASH_REDIS_REST_URL: "",
-      UPSTASH_REDIS_REST_TOKEN: "",
-    });
+  it("only warns about optional settings such as CRON_SECRET", () => {
+    const { errors, warnings } = checkProductionConfig({ ...complete, CRON_SECRET: "" });
     expect(errors).toEqual([]);
-    expect(warnings).toEqual([expect.stringContaining("Upstash")]);
+    expect(warnings).toEqual([expect.stringContaining("CRON_SECRET")]);
   });
 
   it("warns that local storage doesn't survive a redeploy", () => {
@@ -47,7 +41,7 @@ describe("checkProductionConfig", () => {
   });
 });
 
-describe("in-memory rate limit (production without Upstash)", () => {
+describe("in-memory rate limit", () => {
   it("allows 5 logins a minute per key, then resets after the window", () => {
     const now = 1_000_000;
     for (let i = 0; i < 5; i++) expect(memoryLimit("login", "ip:a@x", now)).toBe(true);

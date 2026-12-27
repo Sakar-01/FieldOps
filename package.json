@@ -25,8 +25,6 @@
     "@hookform/resolvers": "^7.0.2",
     "@react-pdf/renderer": "^4.9.0",
     "@tanstack/react-table": "^9.3.1",
-    "@upstash/ratelimit": "^2.2.0",
-    "@upstash/redis": "^1.41.0",
     "bcryptjs": "^3.0.3",
     "browser-image-compression": "^2.0.2",
     "class-variance-authority": "^0.7.1",

@@ -43,12 +43,6 @@ export function checkProductionConfig(env: NodeJS.ProcessEnv): ConfigReport {
     );
   }
 
-  if (!env.UPSTASH_REDIS_REST_URL || !env.UPSTASH_REDIS_REST_TOKEN) {
-    warnings.push(
-      "Upstash is not configured: rate limits are kept in this server's memory only, so they " +
-        "reset on restart and are not shared between instances",
-    );
-  }
   if (!env.CRON_SECRET) warnings.push("CRON_SECRET is not set: the daily demo reset is disabled");
   if (!env.APP_URL) warnings.push("APP_URL is not set: PDF reports link to http://localhost:3000");
 
